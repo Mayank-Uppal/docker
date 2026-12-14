@@ -20,6 +20,8 @@ services:
   backend:
     build:
       context: ./backend
+      args:
+        DATABASE_URL: ${DATABASE_URL}
     container_name: express_backend
     restart: always
     ports:
@@ -42,6 +44,8 @@ services:
       - "${FRONTEND_PORT}:3000"
     environment:
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+      PORT: ${PORT}
+      HOSTNAME: ${HOSTNAME}
     depends_on:
       - backend
 
